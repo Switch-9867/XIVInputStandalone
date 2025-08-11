@@ -1,0 +1,3 @@
+F:/CodingLibrary/XIVInputStandalone/build/CMakeFiles/XInputStandalone.dir
+F:/CodingLibrary/XIVInputStandalone/build/CMakeFiles/ALL_BUILD.dir
+F:/CodingLibrary/XIVInputStandalone/build/CMakeFiles/ZERO_CHECK.dir

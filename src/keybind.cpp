@@ -4,16 +4,16 @@
 
 #include <Windows.h>
 
-namespace xivInputStandalone {
+namespace XivInputStandalone {
 
-    void Keybind::update()
-    {
-        isHeldLastFrame = isHeld;
-        isHeld = GetAsyncKeyState(sourceKey);
+    // void Keybind::update()
+    // {
+    //     isHeldLastFrame = isHeld;
+    //     isHeld = GetAsyncKeyState(sourceKey);
 
-        if (onKeyDown()) sendKeyEvent(false);
-        if (onKeyUp()) sendKeyEvent(true);
-    }
+    //     if (onKeyDown()) sendKeyEvent(false);
+    //     if (onKeyUp()) sendKeyEvent(true);
+    // }
 
     void Keybind::simulateKeyPress()
     {

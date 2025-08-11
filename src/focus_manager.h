@@ -1,12 +1,10 @@
 #pragma once
 
-#include "logger.h"
-
 #include <vector>
 #include <string>
 #include <Windows.h>
 
-namespace xivInputStandalone {
+namespace XivInputStandalone {
     class FocusManager {
     public:
         FocusManager();
@@ -19,6 +17,8 @@ namespace xivInputStandalone {
         std::wstring getWindowTitle(HWND hwnd);
         void addInclusion(std::wstring windowTitle);
         bool shouldEnable{false};
+
+        std::wstring getLastTitle() const;
 
     private:
 

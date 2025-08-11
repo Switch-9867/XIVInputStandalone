@@ -1,6 +1,6 @@
 #pragma once
 
-namespace xivInputStandalone {
+namespace XivInputStandalone {
     class Keybind {
     public:
 
@@ -13,15 +13,15 @@ namespace xivInputStandalone {
         Keybind(Keybind&&) = default;
         Keybind& operator = (Keybind&&) = default;
 
-        void update();
+        // void update();
         
         bool isEnabled{true};
 
         bool onKeyDown() { return isHeld && !isHeldLastFrame; }
         bool onKeyUp() { return !isHeld && isHeldLastFrame; }
 
-        void simulateKeyPress();
-        void sendKeyEvent(bool isUp = false);
+        // void simulateKeyPress();
+        // void sendKeyEvent(bool isUp = false);
 
         int sourceKey{0};
         int destinationKey{0};

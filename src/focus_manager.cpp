@@ -2,8 +2,10 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cwctype>
 
-namespace xivInputStandalone {
+
+namespace XivInputStandalone {
 
     FocusManager::FocusManager()
     {
@@ -25,24 +27,15 @@ namespace xivInputStandalone {
         if (windowTitle == lastTitle) return;
         lastTitle = windowTitle;
 
-        Logger::log("Window Changed: ");
-        Logger::log(windowTitle);
+        std::transform(windowTitle.begin(), windowTitle.end(), windowTitle.begin(),
+                       [](wchar_t c) { return std::towlower(c); });
 
-        std::transform(windowTitle.begin(), windowTitle.end(), windowTitle.begin(), [](unsigned char c) { return std::tolower(c); });
-        
         shouldEnable = false;
         for (auto& inclusion : validWindowTitles) {
-            if (windowTitle.find(inclusion) != std::string::npos) {
+            if (windowTitle.find(inclusion) != std::wstring::npos) {
                 shouldEnable = true;
                 break;
             }
-        }
-
-        if (shouldEnable) {
-            Logger::logline(" ENABLED");
-        }
-        else {
-            Logger::logline(" DISABLED");
         }
     }
 
@@ -60,12 +53,14 @@ namespace xivInputStandalone {
     void FocusManager::addInclusion(std::wstring inclusion)
     {
         std::wstring lower = inclusion;
-        std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
-
-        Logger::log("Loaded Window Inclusion: \"");
-        Logger::log(lower);
-        Logger::logline("\"");
+        std::transform(lower.begin(), lower.end(), lower.begin(),
+                       [](wchar_t c) { return std::towlower(c); });
 
         validWindowTitles.push_back(lower);
     }
+
+    std::wstring FocusManager::getLastTitle() const
+    {
+        return lastTitle;
+    };
 }

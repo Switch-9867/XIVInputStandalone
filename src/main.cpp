@@ -1,19 +1,9 @@
-#include "app.h"
+#include <QApplication>
+#include "main_window.h"
 
-#include <cstdlib>
-#include <iostream>
-#include <stdexcept>
-
-int main() {
-    xivInputStandalone::App app{};
-
-    try {
-        app.run();
-    }
-    catch (const std::exception& e) {
-        std::cerr << e.what() << "\n";
-        return EXIT_FAILURE;
-    }
-
-    return EXIT_SUCCESS;
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+    XivInputStandalone::MainWindow window {};
+    return app.exec();        // Start the event loop
 }
